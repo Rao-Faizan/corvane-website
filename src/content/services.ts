@@ -1,314 +1,344 @@
 import type { FAQItem, Product } from "@/types/content";
 
 /**
- * Local product content.
+ * Local service content, sourced from "Quadgentics_Website_Content.docx"
+ * (the "2. SERVICES PAGE" section, 10 services).
  *
- * VERIFICATION STATUS (2026-11-11): no product software was available for
- * inspection. Every product is `development-required`, so:
- *   - `features`, `integrations`, `deployment`, `screenshots` stay EMPTY;
- *     the matching page sections are hidden automatically.
- *   - Copy describes the business area each product family addresses,
- *     never verified functionality.
- * Update only with evidence recorded in docs/PRODUCT_INVENTORY.md.
+ * The brief gives one line per service; the copy below expands on that to
+ * describe the general business area each one covers, not specific verified
+ * claims — the brief's own publishing note says not to publish unapproved
+ * claims. `features`, `integrations`, `deployment` and `screenshots` stay
+ * EMPTY until real, approved material exists; the matching sections hide
+ * automatically.
  */
 
 const sharedFaq: FAQItem[] = [
   {
-    question: "How do we see the product in action?",
+    question: "How do we get started?",
     answer:
-      "Request a walkthrough with the form on this page. We'll arrange a session with our team around your workflows and requirements, rather than a generic tour.",
+      "Reach out through the contact form and we'll arrange a short call to understand your goals before proposing an approach.",
   },
   {
-    question: "Can it be adapted to how our organisation works?",
+    question: "Can this be tailored to our specific requirements?",
     answer:
-      "Every engagement starts with a discovery phase in which we map your processes. Configuration and any custom development are scoped and agreed with you before work begins.",
+      "Yes. Every engagement starts with a discovery conversation, and the work is scoped around what you actually need before development begins.",
   },
   {
-    question: "Do you work with organisations in Pakistan and the GCC?",
-    answer:
-      "Yes. Corvane works with mid-market and enterprise organisations in Pakistan and the GCC.",
+    question: "Do you work with businesses outside Pakistan?",
+    answer: "We're based in Karachi, Pakistan, and work with startups and organisations locally and remotely.",
   },
 ];
 
-export const products: Product[] = [
+export const services: Product[] = [
   {
-    name: "Corvane People",
-    slug: "people",
-    tagline: "Workforce administration, organised.",
+    name: "AI & Machine Learning",
+    slug: "ai-machine-learning",
+    tagline: "Intelligent systems that learn from your data.",
     description:
-      "A human resource management system for organising employee records, workforce administration and HR processes in one place.",
-    category: "HRMS",
-    readiness: "development-required",
-    isPublished: true,
-    visual: "people",
-    challenges: [
-      "Employee information spread across spreadsheets, email and paper files",
-      "Manual, repetitive HR administration that consumes team capacity",
-      "Limited visibility of workforce data for planning and decisions",
-    ],
-    overview:
-      "Corvane People is the workforce management family of the Corvane portfolio. It is intended to bring employee records and core HR processes together, so HR teams spend less time on administration and more on people.",
-    features: [],
-    useCases: [
-      {
-        title: "Centralising employee records",
-        description: "Replacing scattered spreadsheets with a single, structured source of employee information.",
-      },
-      {
-        title: "Standardising HR processes",
-        description: "Turning recurring HR requests and approvals into consistent, trackable processes.",
-      },
-      {
-        title: "Workforce reporting",
-        description: "Giving leadership a clearer view of headcount and workforce trends.",
-      },
-    ],
-    integrations: [],
-    screenshots: [],
-    deployment: [],
-    faq: sharedFaq,
-    seoTitle: "Corvane People — HR Management System",
-    seoDescription:
-      "Corvane People is an HR management system for organising employee records and HR processes. Request a walkthrough.",
-  },
-  {
-    name: "Corvane Sales",
-    slug: "sales",
-    tagline: "Every customer relationship, in view.",
-    description:
-      "A customer relationship management system for tracking leads, opportunities and customer interactions across sales teams.",
-    category: "CRM",
-    readiness: "development-required",
-    isPublished: true,
-    visual: "sales",
-    challenges: [
-      "Leads and customer conversations tracked in personal notes and inboxes",
-      "Little visibility of pipeline health and forecast accuracy",
-      "Customer knowledge lost when team members change roles",
-    ],
-    overview:
-      "Corvane Sales is the customer and sales management family of the Corvane portfolio. It is intended to give sales teams a shared, structured record of leads, opportunities and customer activity.",
-    features: [],
-    useCases: [
-      {
-        title: "Pipeline management",
-        description: "Following opportunities from first contact to close in a shared, structured pipeline.",
-      },
-      {
-        title: "Customer history",
-        description: "Keeping interactions and account context available to the whole team.",
-      },
-      {
-        title: "Sales reporting",
-        description: "Giving sales leaders consistent visibility of activity and pipeline.",
-      },
-    ],
-    integrations: [],
-    screenshots: [],
-    deployment: [],
-    faq: sharedFaq,
-    seoTitle: "Corvane Sales — CRM for Growing Sales Teams",
-    seoDescription:
-      "Corvane Sales is a CRM for managing leads, opportunities and customer relationships. Request a walkthrough.",
-  },
-  {
-    name: "Corvane Insights",
-    slug: "insights",
-    tagline: "Decisions grounded in your own data.",
-    description:
-      "Business intelligence dashboards that turn operational data into clear, decision-ready reporting.",
-    category: "Business Intelligence",
-    readiness: "development-required",
-    isPublished: true,
-    visual: "insights",
-    challenges: [
-      "Reports assembled by hand from several systems, often days late",
-      "Different departments working from different numbers",
-      "Leadership lacking a timely view of operational performance",
-    ],
-    overview:
-      "Corvane Insights is the business intelligence family of the Corvane portfolio. It is intended to consolidate operational data into dashboards that leadership and teams can rely on.",
-    features: [],
-    useCases: [
-      {
-        title: "Executive dashboards",
-        description: "A consolidated view of the indicators leadership reviews most often.",
-      },
-      {
-        title: "Operational reporting",
-        description: "Replacing manual spreadsheet reporting with consistent, repeatable dashboards.",
-      },
-      {
-        title: "Departmental performance",
-        description: "Giving each team visibility of the measures they are accountable for.",
-      },
-    ],
-    integrations: [],
-    screenshots: [],
-    deployment: [],
-    faq: sharedFaq,
-    seoTitle: "Corvane Insights — Business Intelligence Dashboards",
-    seoDescription:
-      "Corvane Insights turns operational data into decision-ready dashboards. Request a walkthrough.",
-  },
-  {
-    name: "Corvane Workflow",
-    slug: "workflow",
-    tagline: "Processes that move on their own.",
-    description:
-      "A workflow and management system for structuring approvals, tasks and recurring business processes.",
-    category: "Workflow Management",
-    readiness: "development-required",
-    isPublished: true,
-    visual: "workflow",
-    challenges: [
-      "Approvals stalled in inboxes with no visibility of where they sit",
-      "Processes that depend on individuals remembering the next step",
-      "No audit trail of who did what, and when",
-    ],
-    overview:
-      "Corvane Workflow is the workflow automation family of the Corvane portfolio. It is intended to turn recurring business processes into structured, trackable flows.",
-    features: [],
-    useCases: [
-      {
-        title: "Approval processes",
-        description: "Routing requests to the right approvers with visibility of status.",
-      },
-      {
-        title: "Task coordination",
-        description: "Assigning and tracking work across teams and departments.",
-      },
-      {
-        title: "Process standardisation",
-        description: "Making sure recurring processes run the same way every time.",
-      },
-    ],
-    integrations: [],
-    screenshots: [],
-    deployment: [],
-    faq: sharedFaq,
-    seoTitle: "Corvane Workflow — Workflow & Process Management",
-    seoDescription:
-      "Corvane Workflow structures approvals, tasks and recurring business processes. Request a walkthrough.",
-  },
-  {
-    name: "Corvane Docs",
-    slug: "docs",
-    tagline: "From documents to usable data.",
-    description:
-      "Document AI and OCR for extracting information from business documents and reducing manual data entry.",
-    category: "Document AI",
-    readiness: "development-required",
-    isPublished: true,
-    visual: "docs",
-    challenges: [
-      "Teams re-typing data from invoices, forms and scanned documents",
-      "Errors introduced through manual data entry",
-      "Paper and PDF archives that cannot be searched",
-    ],
-    overview:
-      "Corvane Docs is the intelligent document processing family of the Corvane portfolio. It applies OCR and document AI to capture information from business documents so teams can work with it digitally.",
-    features: [],
-    useCases: [
-      {
-        title: "Document data capture",
-        description: "Extracting key fields from recurring business documents.",
-      },
-      {
-        title: "Digitising archives",
-        description: "Converting scanned and paper records into searchable text.",
-      },
-      {
-        title: "Reducing manual entry",
-        description: "Cutting the time teams spend copying information between documents and systems.",
-      },
-    ],
-    integrations: [],
-    screenshots: [],
-    deployment: [],
-    faq: sharedFaq,
-    seoTitle: "Corvane Docs — OCR & Document AI",
-    seoDescription:
-      "Corvane Docs applies OCR and document AI to capture data from business documents. Request a walkthrough.",
-  },
-  {
-    name: "Corvane Brain",
-    slug: "brain",
-    tagline: "AI assistants that work with your knowledge.",
-    description:
-      "AI chatbots and agents designed to answer questions and support tasks using an organisation's own information.",
-    category: "AI Assistants & Agents",
-    readiness: "development-required",
+      "Intelligent AI solutions designed to improve business operations, automate processes and unlock new possibilities.",
+    category: "AI & ML",
+    readiness: "production-ready",
     isPublished: true,
     visual: "brain",
     challenges: [
-      "Staff and customers waiting for answers that already exist in documents",
-      "Repetitive questions consuming expert time",
-      "Uncertainty about how to adopt AI safely and practically",
+      "Valuable data sitting unused because there's no model built around it",
+      "Manual decisions that could be supported by predictive insights",
+      "Uncertainty about where AI can realistically help the business",
     ],
     overview:
-      "Corvane Brain is the AI assistants and agents family of the Corvane portfolio. It is intended to put an organisation's own knowledge to work through conversational assistants and task-focused agents.",
+      "We design and build AI and machine learning solutions around specific business problems, from predictive models to intelligent systems that support decisions.",
     features: [],
     useCases: [
+      { title: "Predictive models", description: "Building models that forecast outcomes from your own operational data." },
       {
-        title: "Internal knowledge assistant",
-        description: "Helping employees find answers in policies, manuals and internal documentation.",
+        title: "Process intelligence",
+        description: "Applying machine learning to processes that currently rely on manual judgement.",
       },
-      {
-        title: "Customer support assistant",
-        description: "Handling common customer questions and routing complex ones to people.",
-      },
-      {
-        title: "Task-focused agents",
-        description: "Supporting defined, repeatable tasks under human oversight.",
-      },
+      { title: "AI strategy", description: "Identifying where AI can realistically improve a specific business process." },
     ],
     integrations: [],
     screenshots: [],
     deployment: [],
     faq: sharedFaq,
-    seoTitle: "Corvane Brain — AI Chatbots & Agents",
+    seoTitle: "AI & Machine Learning — Quadgentics",
     seoDescription:
-      "Corvane Brain delivers AI assistants and agents grounded in your organisation's own knowledge. Request a walkthrough.",
+      "Intelligent AI solutions designed to improve business operations, automate processes and unlock new possibilities.",
   },
   {
-    name: "Corvane Vision",
-    slug: "vision",
-    tagline: "Operational awareness from visual data.",
+    name: "AI Automation",
+    slug: "ai-automation",
+    tagline: "Automate repetitive work, one workflow at a time.",
+    description: "Automate repetitive tasks through AI agents, WhatsApp bots, chatbots and smart business workflows.",
+    category: "Automation",
+    readiness: "production-ready",
+    isPublished: true,
+    visual: "workflow",
+    challenges: [
+      "Repetitive manual tasks that consume hours of staff time every week",
+      "Customer messages going unanswered outside office hours",
+      "Business software that works in isolation instead of talking to each other",
+    ],
+    overview:
+      "We build AI automation around WhatsApp bots, chatbots and AI agents that handle repetitive work and smart business workflows.",
+    features: [],
+    useCases: [
+      { title: "WhatsApp & chatbots", description: "Automated customer interaction that answers questions and qualifies leads." },
+      { title: "AI agents", description: "Agents that carry out defined, repeatable tasks across your business workflows." },
+      { title: "Workflow automation", description: "Automating the repetitive steps between your tools and teams." },
+    ],
+    integrations: [],
+    screenshots: [],
+    deployment: [],
+    faq: sharedFaq,
+    seoTitle: "AI Automation — Quadgentics",
+    seoDescription: "Automate repetitive tasks through AI agents, WhatsApp bots, chatbots and smart business workflows.",
+  },
+  {
+    name: "Web Development",
+    slug: "web-development",
+    tagline: "High-performance websites and web apps, built to scale.",
+    description: "Modern, responsive and high-performance websites and web applications built around your business needs.",
+    category: "Development",
+    readiness: "production-ready",
+    isPublished: true,
+    visual: "docs",
+    challenges: [
+      "Websites that look dated or load slowly on mobile devices",
+      "Custom functionality that off-the-shelf website builders can't support",
+      "Platforms that can't keep up as traffic and complexity grow",
+    ],
+    overview:
+      "Our web development covers marketing sites, web applications and the custom functionality behind them, built with modern frameworks and a scalable architecture.",
+    features: [],
+    useCases: [
+      {
+        title: "Marketing & business websites",
+        description: "Fast, responsive websites that represent your brand clearly across devices.",
+      },
+      { title: "Web applications", description: "Custom web apps built around your workflows rather than a generic template." },
+      { title: "Ongoing iteration", description: "Websites built to be extended as your product and content needs grow." },
+    ],
+    integrations: [],
+    screenshots: [],
+    deployment: [],
+    faq: sharedFaq,
+    seoTitle: "Web Development — Quadgentics",
+    seoDescription:
+      "Modern, responsive and high-performance websites and web applications built around your business needs.",
+  },
+  {
+    name: "Mobile App Development",
+    slug: "mobile-app-development",
+    tagline: "Apps that connect your business with its customers.",
     description:
-      "Computer vision applications that analyse images and video to support monitoring and operational processes.",
-    category: "Computer Vision",
-    readiness: "development-required",
+      "User-friendly Android, iOS and cross-platform applications designed to connect businesses with their customers.",
+    category: "Mobile",
+    readiness: "production-ready",
+    isPublished: true,
+    visual: "people",
+    challenges: [
+      "Customers expecting a mobile experience the business doesn't yet offer",
+      "A single codebase needing to work well on both Android and iOS",
+      "Apps that are hard to maintain and slow to update after launch",
+    ],
+    overview: "We design and build Android, iOS and cross-platform apps, from the first release through ongoing updates.",
+    features: [],
+    useCases: [
+      {
+        title: "Native & cross-platform apps",
+        description: "Building for Android, iOS or both, depending on your audience and budget.",
+      },
+      { title: "App UX", description: "Designing mobile experiences people find easy to use on the first try." },
+      { title: "Releases & updates", description: "Maintaining and improving the app through app-store releases." },
+    ],
+    integrations: [],
+    screenshots: [],
+    deployment: [],
+    faq: sharedFaq,
+    seoTitle: "Mobile App Development — Quadgentics",
+    seoDescription:
+      "User-friendly Android, iOS and cross-platform applications designed to connect businesses with their customers.",
+  },
+  {
+    name: "Custom Software & ERP Solutions",
+    slug: "custom-software-erp",
+    tagline: "Software built around how your business actually works.",
+    description: "Tailored software, ERP systems and business management solutions that simplify everyday operations.",
+    category: "ERP & Custom",
+    readiness: "production-ready",
+    isPublished: true,
+    visual: "sales",
+    challenges: [
+      "Processes that are forced to fit generic, off-the-shelf software",
+      "Spreadsheets and manual workarounds standing in for a real system",
+      "Business management needs too specific to fit any one category of product",
+    ],
+    overview:
+      "We design and build custom software and ERP systems around your specific processes, replacing manual workarounds with a real system.",
+    features: [],
+    useCases: [
+      {
+        title: "Business management systems",
+        description: "ERP-style systems that bring operations, inventory or resources into one place.",
+      },
+      { title: "Process-specific software", description: "Software built around a workflow that is unique to your business." },
+      { title: "Internal tools", description: "Replacing spreadsheets and manual processes with purpose-built internal tools." },
+    ],
+    integrations: [],
+    screenshots: [],
+    deployment: [],
+    faq: sharedFaq,
+    seoTitle: "Custom Software & ERP Solutions — Quadgentics",
+    seoDescription: "Tailored software, ERP systems and business management solutions that simplify everyday operations.",
+  },
+  {
+    name: "SaaS Development",
+    slug: "saas-development",
+    tagline: "SaaS platforms built for growth, from idea to launch.",
+    description: "Scalable software-as-a-service platforms designed to support growing businesses and digital products.",
+    category: "SaaS",
+    readiness: "production-ready",
+    isPublished: true,
+    visual: "insights",
+    challenges: [
+      "An idea for a SaaS product with no clear technical plan to build it",
+      "Early products that aren't structured to support multiple customers",
+      "Limited in-house engineering capacity to take a product from concept to launch",
+    ],
+    overview:
+      "Our SaaS engineering covers product architecture, multi-tenant systems and the ongoing development needed to take a SaaS idea to a live, scalable platform.",
+    features: [],
+    useCases: [
+      {
+        title: "Product architecture",
+        description: "Planning a SaaS platform's data model, tenancy and scaling approach before development starts.",
+      },
+      { title: "MVP development", description: "Building a focused first version to validate the product with real users." },
+      { title: "Platform growth", description: "Extending an existing SaaS product with new features as it grows." },
+    ],
+    integrations: [],
+    screenshots: [],
+    deployment: [],
+    faq: sharedFaq,
+    seoTitle: "SaaS Development — Quadgentics",
+    seoDescription:
+      "Scalable software-as-a-service platforms designed to support growing businesses and digital products.",
+  },
+  {
+    name: "UI/UX & Graphic Design",
+    slug: "ui-ux-design",
+    tagline: "Visual design that makes your brand stand out.",
+    description: "Professional interfaces, brand identities and creative visuals that make your business stand out.",
+    category: "Design",
+    readiness: "production-ready",
     isPublished: true,
     visual: "vision",
     challenges: [
-      "Hours of camera footage that nobody has time to review",
-      "Visual inspections that are manual, slow and inconsistent",
-      "Operational events noticed too late to act on",
+      "Inconsistent visuals across the website, product and marketing materials",
+      "A brand identity that doesn't reflect where the business is headed",
+      "Interfaces that are functional but not easy or pleasant to use",
     ],
     overview:
-      "Corvane Vision is the computer vision family of the Corvane portfolio. It is intended to analyse images and video so that operational teams can act on what cameras already see.",
+      "Our design work spans brand identity, marketing creative and product interfaces, kept consistent across every surface your customers see.",
     features: [],
     useCases: [
-      {
-        title: "Visual monitoring",
-        description: "Analysing camera feeds to surface events that need attention.",
-      },
-      {
-        title: "Inspection support",
-        description: "Assisting visual checks to make them faster and more consistent.",
-      },
-      {
-        title: "Operational analytics",
-        description: "Turning visual activity into data for operational reporting.",
-      },
+      { title: "Brand identity", description: "Logos, colour systems and visual guidelines that give a business a consistent look." },
+      { title: "UI design", description: "Interface design for websites and apps, focused on clarity and usability." },
+      { title: "Marketing creative", description: "Graphics for campaigns, social media and promotional material." },
     ],
     integrations: [],
     screenshots: [],
     deployment: [],
     faq: sharedFaq,
-    seoTitle: "Corvane Vision — Computer Vision Solutions",
+    seoTitle: "UI/UX & Graphic Design — Quadgentics",
+    seoDescription: "Professional interfaces, brand identities and creative visuals that make your business stand out.",
+  },
+  {
+    name: "Digital Marketing",
+    slug: "digital-marketing",
+    tagline: "Reach the right audience, measurably.",
+    description: "SEO, social media marketing and digital strategies to improve your online visibility and reach.",
+    category: "Marketing",
+    readiness: "production-ready",
+    isPublished: true,
+    visual: "insights",
+    challenges: [
+      "A website or product that's hard for the right customers to find",
+      "Social media presence with no clear strategy behind it",
+      "Marketing activity with no measurable results",
+    ],
+    overview:
+      "We plan and run SEO, social media and digital marketing strategies aimed at measurable visibility and reach, not vanity metrics.",
+    features: [],
+    useCases: [
+      { title: "Search engine optimisation", description: "Improving how easily customers find your website in search." },
+      { title: "Social media marketing", description: "Running a consistent social presence aligned with your brand." },
+      { title: "Digital strategy", description: "Planning campaigns and channels around clear, measurable goals." },
+    ],
+    integrations: [],
+    screenshots: [],
+    deployment: [],
+    faq: sharedFaq,
+    seoTitle: "Digital Marketing — Quadgentics",
+    seoDescription: "SEO, social media marketing and digital strategies to improve your online visibility and reach.",
+  },
+  {
+    name: "Cloud Solutions",
+    slug: "cloud-solutions",
+    tagline: "Cloud infrastructure that scales with your product.",
+    description: "Reliable cloud infrastructure, deployment and management solutions for modern digital products.",
+    category: "Infrastructure",
+    readiness: "production-ready",
+    isPublished: true,
+    visual: "workflow",
+    challenges: [
+      "Infrastructure that works for a prototype but not for real traffic",
+      "Manual deployments with no consistent, repeatable process",
+      "Uncertainty about cloud costs and security configuration",
+    ],
+    overview:
+      "We set up and manage the cloud infrastructure behind modern digital products: hosting, deployment pipelines, scaling and security.",
+    features: [],
+    useCases: [
+      { title: "Hosting & deployment", description: "Setting up reliable hosting and a repeatable deployment process." },
+      { title: "Scaling", description: "Configuring infrastructure to handle growth in traffic and data." },
+      { title: "Security & reliability", description: "Applying security best practice and monitoring for uptime." },
+    ],
+    integrations: [],
+    screenshots: [],
+    deployment: [],
+    faq: sharedFaq,
+    seoTitle: "Cloud Solutions — Quadgentics",
+    seoDescription: "Reliable cloud infrastructure, deployment and management solutions for modern digital products.",
+  },
+  {
+    name: "Content Creation & AI Video",
+    slug: "content-creation",
+    tagline: "Creative content that tells your story.",
+    description: "Creative content, promotional visuals and AI-powered videos for digital platforms and marketing campaigns.",
+    category: "Content",
+    readiness: "production-ready",
+    isPublished: true,
+    visual: "vision",
+    challenges: [
+      "Marketing campaigns that need fresh visuals faster than a traditional production process allows",
+      "Promotional content that doesn't match the brand's visual identity",
+      "Video production that's too costly or slow for regular content needs",
+    ],
+    overview:
+      "We produce creative content and AI-powered video for digital platforms and marketing campaigns, aligned with your brand.",
+    features: [],
+    useCases: [
+      { title: "Promotional visuals", description: "Creative assets for campaigns, launches and social platforms." },
+      { title: "AI-powered video", description: "Using AI video tools to produce content faster for recurring campaigns." },
+      { title: "Content planning", description: "Planning content around your marketing calendar and brand guidelines." },
+    ],
+    integrations: [],
+    screenshots: [],
+    deployment: [],
+    faq: sharedFaq,
+    seoTitle: "Content Creation & AI Video — Quadgentics",
     seoDescription:
-      "Corvane Vision applies computer vision to images and video for monitoring and operations. Request a walkthrough.",
+      "Creative content, promotional visuals and AI-powered videos for digital platforms and marketing campaigns.",
   },
 ];

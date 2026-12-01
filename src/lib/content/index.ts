@@ -1,26 +1,13 @@
 import "server-only";
 import { cacheLife, cacheTag } from "next/cache";
 
-import { industries as localIndustries } from "@/content/industries";
-import { products as localProducts } from "@/content/products";
-import {
-  articles as localArticles,
-  caseStudies as localCaseStudies,
-  siteSettings as localSettings,
-} from "@/content/site";
-import { solutions as localSolutions } from "@/content/solutions";
+import { services as localServices } from "@/content/services";
+import { caseStudies as localCaseStudies, siteSettings as localSettings } from "@/content/site";
 import { isSanityConfigured, sanityQuery } from "@/lib/cms/sanity";
-import type { Article, CaseStudy, Industry, Product, SiteSettings, Solution } from "@/types/content";
+import type { CaseStudy, Product, SiteSettings } from "@/types/content";
 
-import {
-  ARTICLES_QUERY,
-  CASE_STUDIES_QUERY,
-  INDUSTRIES_QUERY,
-  PRODUCTS_QUERY,
-  SETTINGS_QUERY,
-  SOLUTIONS_QUERY,
-} from "./queries";
-import { isArticlePublic, isCaseStudyPublic, isProductPublic } from "./rules";
+import { CASE_STUDIES_QUERY, SERVICES_QUERY, SETTINGS_QUERY } from "./queries";
+import { isCaseStudyPublic, isProductPublic } from "./rules";
 
 /**
  * Content repository. Pages call ONLY these functions.
@@ -43,21 +30,13 @@ async function load<T>(query: string, fallback: T, tag: string): Promise<T> {
   }
 }
 
-export async function getProducts(): Promise<Product[]> {
-  const all = await load(PRODUCTS_QUERY, localProducts, "products");
+export async function getServices(): Promise<Product[]> {
+  const all = await load(SERVICES_QUERY, localServices, "services");
   return all.filter(isProductPublic);
 }
 
-export async function getProduct(slug: string): Promise<Product | undefined> {
-  return (await getProducts()).find((p) => p.slug === slug);
-}
-
-export async function getSolutions(): Promise<Solution[]> {
-  return load(SOLUTIONS_QUERY, localSolutions, "solutions");
-}
-
-export async function getIndustries(): Promise<Industry[]> {
-  return load(INDUSTRIES_QUERY, localIndustries, "industries");
+export async function getService(slug: string): Promise<Product | undefined> {
+  return (await getServices()).find((p) => p.slug === slug);
 }
 
 export async function getCaseStudies(): Promise<CaseStudy[]> {
@@ -67,15 +46,6 @@ export async function getCaseStudies(): Promise<CaseStudy[]> {
 
 export async function getCaseStudy(slug: string): Promise<CaseStudy | undefined> {
   return (await getCaseStudies()).find((c) => c.slug === slug);
-}
-
-export async function getArticles(): Promise<Article[]> {
-  const all = await load(ARTICLES_QUERY, localArticles, "articles");
-  return all.filter(isArticlePublic);
-}
-
-export async function getArticle(slug: string): Promise<Article | undefined> {
-  return (await getArticles()).find((a) => a.slug === slug);
 }
 
 export async function getSiteSettings(): Promise<SiteSettings> {

@@ -14,7 +14,7 @@ for (const route of routes) {
       expect(res?.status()).toBe(200);
 
       await expect(page.locator("h1")).toHaveCount(1);
-      await expect(page).toHaveTitle(/Corvane/);
+      await expect(page).toHaveTitle(/Quadgentics/);
       expect(await page.locator('meta[name="description"]').getAttribute("content")).toBeTruthy();
       expect(await page.locator('link[rel="canonical"]').getAttribute("href")).toMatch(
         new RegExp(`${route === "/" ? "/?" : route}$`),
@@ -44,7 +44,7 @@ for (const route of routes) {
 }
 
 test("unknown routes and slugs show the 404 page", async ({ page }) => {
-  for (const path of ["/does-not-exist", "/products/not-a-product", "/case-studies/unknown", "/insights/unknown"]) {
+  for (const path of ["/does-not-exist", "/services/not-a-service", "/projects/unknown"]) {
     await page.goto(path);
     await expect(page.getByRole("heading", { level: 1 })).toHaveText("This page isn't here.");
     await expect(page.locator('meta[name="robots"]').first()).toHaveAttribute("content", /noindex/);
@@ -52,10 +52,10 @@ test("unknown routes and slugs show the 404 page", async ({ page }) => {
 });
 
 test("unknown routes and slugs return a real HTTP 404 (not a soft 404)", async ({ request }) => {
-  for (const path of ["/does-not-exist", "/products/not-a-product", "/case-studies/unknown", "/insights/unknown"]) {
+  for (const path of ["/does-not-exist", "/services/not-a-service", "/projects/unknown"]) {
     expect((await request.get(path)).status(), path).toBe(404);
   }
-  expect((await request.get("/products/people")).status()).toBe(200);
+  expect((await request.get("/services/ai-automation")).status()).toBe(200);
 });
 
 test("robots.txt blocks crawling unless indexing is enabled, sitemap lists public pages", async ({ request }) => {

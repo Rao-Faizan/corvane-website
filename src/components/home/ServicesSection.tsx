@@ -1,49 +1,42 @@
-import { ProductCard } from "@/components/products/ProductCard";
+import { Check } from "lucide-react";
+
 import { ButtonLink } from "@/components/shared/ButtonLink";
 import { Section } from "@/components/shared/Section";
 import { SectionHeading } from "@/components/shared/SectionHeading";
-import type { Product } from "@/types/content";
 
-/** "Other custom software systems" from the portfolio: a service, not a product claim. */
-export function CustomSystemsCard() {
-  return (
-    <article className="reveal relative flex flex-col justify-between gap-10 rounded-[4px] bg-ink p-8 text-white lg:col-span-2 lg:p-12">
-      <div>
-        <p className="text-xs font-semibold tracking-[0.14em] text-accent uppercase">Custom systems</p>
-        <h3 className="mt-4 max-w-lg text-headline font-semibold text-balance">Something the portfolio doesn&apos;t cover?</h3>
-        <p className="mt-5 max-w-lg text-ink-muted">
-          We also design and build custom business software around processes that are specific to your organisation.
-        </p>
-      </div>
-      <div>
-        <ButtonLink href="/contact?type=enterprise" variant="inverse">
-          Discuss a custom system
-        </ButtonLink>
-      </div>
-    </article>
-  );
-}
+/** "Services Overview" teaser, from the website content brief. */
+const overview = [
+  "AI & Automation",
+  "Web Development",
+  "Mobile App Development",
+  "Custom Software Development",
+  "ERP & Business Solutions",
+  "UI/UX & Graphic Design",
+  "Digital Marketing",
+  "Cloud Solutions",
+];
 
-export function ProductPortfolio({ products }: { products: Product[] }) {
-  if (products.length === 0) return null;
+export function ServicesSection() {
   return (
-    <Section id="products" labelledBy="products-title">
+    <Section id="services" labelledBy="services-title">
       <SectionHeading
-        id="products-title"
-        eyebrow="Product portfolio"
-        title="One family of business systems."
-        description="Seven product families, each covering an area of the business and designed to work together."
+        id="services-title"
+        eyebrow="Services Overview"
+        title="Technology that drives growth."
+        description="We help businesses grow with innovative digital solutions designed to simplify operations and create new opportunities."
         align="split"
       />
-      <div className="mt-16 grid gap-x-8 gap-y-16 sm:grid-cols-2 lg:mt-24 lg:grid-cols-3">
-        {products.map((p) => (
-          <ProductCard key={p.slug} {...p} />
+      <ul className="mt-16 grid gap-x-8 gap-y-4 sm:grid-cols-2 lg:mt-20 lg:grid-cols-4">
+        {overview.map((item) => (
+          <li key={item} className="reveal flex items-center gap-3 border-t border-line py-4 text-lg font-medium">
+            <Check aria-hidden className="size-5 shrink-0 text-accent-strong" strokeWidth={1.75} />
+            {item}
+          </li>
         ))}
-        <CustomSystemsCard />
-      </div>
-      <div className="mt-16 flex justify-start">
-        <ButtonLink href="/products" variant="secondary">
-          View all products
+      </ul>
+      <div className="mt-12 flex justify-start">
+        <ButtonLink href="/services" variant="secondary">
+          Explore All Services
         </ButtonLink>
       </div>
     </Section>

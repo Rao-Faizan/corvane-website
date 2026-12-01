@@ -1,7 +1,7 @@
 @import "tailwindcss";
 
 /* ------------------------------------------------------------------
-   Corvane design tokens
+   Quadgentics design tokens
    Brand values are proposed (see docs/DEVELOPMENT_PLAN.md) and kept
    configurable here. Components only reference semantic tokens.
 ------------------------------------------------------------------- */
@@ -9,14 +9,18 @@
   --brand-ink: #101827;
   --brand-paper: #ffffff;
   --brand-mist: #f4f5f7;
-  --brand-accent: #16a6a1;
-  --brand-accent-strong: #0a7470; /* AA-compliant teal for text on light surfaces */
+  --brand-accent: #9b7cf0; /* logo purple — used on dark (ink) surfaces */
+  --brand-accent-strong: #1456d6; /* AA-compliant logo blue for text on light surfaces */
   --brand-text: #171b24;
   --brand-muted: #667085;
   --brand-line: #e3e6eb;
 
   --brand-ink-muted: #a3acbd; /* muted text on ink */
   --brand-ink-line: rgb(255 255 255 / 0.12);
+
+  /* Exact logo gradient stops — decorative use only (never for text/icons). */
+  --brand-gradient-blue: #1070ff;
+  --brand-gradient-purple: #6a2ef0;
 }
 
 @theme inline {
@@ -156,33 +160,10 @@
 }
 
 /* ------------------------------------------------------------------
-   Hero — CSS 3D architectural composition
+   Hero — service constellation composition
 ------------------------------------------------------------------- */
 .hero-stage {
   perspective: 1600px;
-}
-.hero-stack {
-  transform-style: preserve-3d;
-  transform: rotateX(58deg) rotateZ(-38deg);
-  animation: hero-drift 18s ease-in-out infinite alternate;
-}
-.hero-slab {
-  position: absolute;
-  inset: 0;
-  transform-style: preserve-3d;
-  transform: translateZ(calc(var(--layer) * 46px));
-  transition: transform 0.9s var(--ease-out-quart);
-}
-.hero-stage:hover .hero-slab {
-  transform: translateZ(calc(var(--layer) * 58px));
-}
-@keyframes hero-drift {
-  from {
-    transform: rotateX(58deg) rotateZ(-38deg) translateZ(0);
-  }
-  to {
-    transform: rotateX(54deg) rotateZ(-32deg) translateZ(14px);
-  }
 }
 .hero-scan {
   animation: hero-scan 6s var(--ease-out-quart) infinite;
@@ -202,5 +183,43 @@
   100% {
     transform: translateX(110%);
     opacity: 0;
+  }
+}
+.hero-orbit {
+  transform-style: preserve-3d;
+  transform: rotateX(8deg) rotateY(-10deg);
+  animation: hero-orbit-drift 14s ease-in-out infinite alternate;
+}
+@keyframes hero-orbit-drift {
+  from {
+    transform: rotateX(8deg) rotateY(-10deg);
+  }
+  to {
+    transform: rotateX(2deg) rotateY(6deg);
+  }
+}
+.hero-node {
+  animation: hero-float var(--hero-node-duration, 6s) ease-in-out infinite;
+  animation-delay: var(--hero-node-delay, 0s);
+}
+@keyframes hero-float {
+  0%,
+  100% {
+    transform: translate(-50%, -50%) translateZ(var(--hero-node-z, 0px)) translateY(0);
+  }
+  50% {
+    transform: translate(-50%, -50%) translateZ(var(--hero-node-z, 0px)) translateY(-10px);
+  }
+}
+.hero-core {
+  animation: hero-pulse 4s var(--ease-out-quart) infinite;
+}
+@keyframes hero-pulse {
+  0%,
+  100% {
+    transform: translate(-50%, -50%) scale(1);
+  }
+  50% {
+    transform: translate(-50%, -50%) scale(1.08);
   }
 }

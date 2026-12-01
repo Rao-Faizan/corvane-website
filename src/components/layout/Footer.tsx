@@ -2,24 +2,30 @@ import Link from "next/link";
 
 import { companyNav, legalNav } from "@/content/navigation";
 import { Container } from "@/components/shared/Container";
-import type { Product, SiteSettings, Solution } from "@/types/content";
+import type { SiteSettings } from "@/types/content";
 
 import { Logo } from "./Logo";
 
 interface FooterProps {
-  products: Pick<Product, "name" | "slug">[];
-  solutions: Pick<Solution, "title" | "slug">[];
   settings: SiteSettings;
 }
 
-export function Footer({ products, solutions, settings }: FooterProps) {
+/** Curated footer service list, from the website content brief's "Our Services" footer column. */
+const footerServices = [
+  { label: "AI & Automation", href: "/services/ai-automation" },
+  { label: "Web Development", href: "/services/web-development" },
+  { label: "Mobile Development", href: "/services/mobile-app-development" },
+  { label: "Software Solutions", href: "/services/custom-software-erp" },
+  { label: "Graphic Design", href: "/services/ui-ux-design" },
+  { label: "Digital Marketing", href: "/services/digital-marketing" },
+];
+
+export function Footer({ settings }: FooterProps) {
   const columns = [
-    { title: "Products", links: products.map((p) => ({ label: p.name, href: `/products/${p.slug}` })) },
-    { title: "Solutions", links: solutions.map((s) => ({ label: s.title, href: `/solutions#${s.slug}` })) },
-    { title: "Company", links: companyNav },
+    { title: "Quick Links", links: companyNav },
+    { title: "Our Services", links: footerServices },
   ];
 
-  // Contact details render only once management has approved real values.
   const contact: { label: string; href: string }[] = [];
   if (settings.contactEmail) contact.push({ label: settings.contactEmail, href: `mailto:${settings.contactEmail}` });
   if (settings.contactPhone)
@@ -31,7 +37,9 @@ export function Footer({ products, solutions, settings }: FooterProps) {
         <div className="grid gap-14 lg:grid-cols-12">
           <div className="lg:col-span-4">
             <Logo tone="light" />
-            <p className="mt-6 max-w-sm text-ink-muted">{settings.description}</p>
+            <p className="mt-6 max-w-sm text-ink-muted">
+              Engineering the Digital Future with AI, Innovation &amp; Software Excellence.
+            </p>
             <div className="mt-8 space-y-2 text-sm">
               <p className="font-semibold">Contact</p>
               {contact.map((c) => (
@@ -62,7 +70,7 @@ export function Footer({ products, solutions, settings }: FooterProps) {
             )}
           </div>
 
-          <nav aria-label="Footer" className="grid gap-10 sm:grid-cols-3 lg:col-span-8">
+          <nav aria-label="Footer" className="grid gap-10 sm:grid-cols-2 lg:col-span-8">
             {columns.map((col) => (
               <div key={col.title}>
                 <p className="text-sm font-semibold">{col.title}</p>
@@ -81,9 +89,7 @@ export function Footer({ products, solutions, settings }: FooterProps) {
         </div>
 
         <div className="mt-20 flex flex-col gap-4 border-t border-ink-line pt-8 text-sm text-ink-muted sm:flex-row sm:items-center sm:justify-between">
-          <p>
-            © {settings.companyName} · {settings.tagline}
-          </p>
+          <p>&copy; 2026 {settings.companyName}. All Rights Reserved.</p>
           <ul className="flex gap-6">
             {legalNav.map((l) => (
               <li key={l.href}>

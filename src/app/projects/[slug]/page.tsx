@@ -5,13 +5,13 @@ import { Suspense } from "react";
 
 import { FinalCTA } from "@/components/home/FinalCTA";
 import { Container } from "@/components/shared/Container";
-import { getCaseStudy, getProducts } from "@/lib/content";
+import { getCaseStudy, getServices } from "@/lib/content";
 import { pageMetadata } from "@/lib/seo";
 
 /*
- * No approved case studies exist yet. Cache Components forbids an empty
+ * No approved projects exist yet. Cache Components forbids an empty
  * generateStaticParams, so this route resolves params inside <Suspense> and
- * 404s unknown slugs. Once at least one case study is published, add:
+ * 404s unknown slugs. Once at least one project is published, add:
  *
  *   import { getCaseStudies } from "@/lib/content";
  *   export async function generateStaticParams() {
@@ -19,29 +19,29 @@ import { pageMetadata } from "@/lib/seo";
  *   }
  */
 
-export async function generateMetadata({ params }: PageProps<"/case-studies/[slug]">): Promise<Metadata> {
+export async function generateMetadata({ params }: PageProps<"/projects/[slug]">): Promise<Metadata> {
   const { slug } = await params;
   const study = await getCaseStudy(slug);
-  if (!study) return { title: "Case study not found", robots: { index: false } };
+  if (!study) return { title: "Project not found", robots: { index: false } };
   return pageMetadata({
     title: study.seoTitle ?? study.title,
     description: study.seoDescription ?? study.summary,
-    path: `/case-studies/${study.slug}`,
+    path: `/projects/${study.slug}`,
   });
 }
 
-async function CaseStudyContent({ params }: { params: Promise<{ slug: string }> }) {
+async function ProjectContent({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
-  const [study, products] = await Promise.all([getCaseStudy(slug), getProducts()]);
+  const [study, services] = await Promise.all([getCaseStudy(slug), getServices()]);
   if (!study) notFound();
-  const used = products.filter((p) => study.productsUsed.includes(p.slug));
+  const used = services.filter((s) => study.productsUsed.includes(s.slug));
 
   return (
     <article>
       <header className="border-b border-line pt-36 pb-16 sm:pt-44">
         <Container>
-          <Link href="/case-studies" className="link-underline text-sm text-muted">
-            ← All case studies
+          <Link href="/about#projects" className="link-underline text-sm text-muted">
+            ← All projects
           </Link>
           <p className="eyebrow mt-10 mb-6">{study.industry}</p>
           <h1 className="max-w-5xl text-headline font-semibold text-balance">{study.title}</h1>
@@ -64,12 +64,12 @@ async function CaseStudyContent({ params }: { params: Promise<{ slug: string }> 
         </div>
         {used.length > 0 && (
           <aside className="lg:col-span-3 lg:col-start-10">
-            <p className="text-sm font-semibold">Products used</p>
+            <p className="text-sm font-semibold">Services used</p>
             <ul className="mt-4 space-y-2">
-              {used.map((p) => (
-                <li key={p.slug}>
-                  <Link href={`/products/${p.slug}`} className="link-underline text-accent-strong">
-                    {p.name}
+              {used.map((s) => (
+                <li key={s.slug}>
+                  <Link href={`/services/${s.slug}`} className="link-underline text-accent-strong">
+                    {s.name}
                   </Link>
                 </li>
               ))}
@@ -81,14 +81,13 @@ async function CaseStudyContent({ params }: { params: Promise<{ slug: string }> 
   );
 }
 
-export default function CaseStudyPage({ params }: PageProps<"/case-studies/[slug]">) {
+export default function ProjectPage({ params }: PageProps<"/projects/[slug]">) {
   return (
     <>
       <Suspense fallback={<div className="min-h-[60vh]" />}>
-        <CaseStudyContent params={params} />
+        <ProjectContent params={params} />
       </Suspense>
       <FinalCTA />
     </>
   );
 }
-

@@ -179,7 +179,7 @@ export function ContactForm({
           </option>
         ))}
       </SelectField>
-      <SelectField id={ids("product")} label="Interested product" optional error={errors.product?.message} {...register("product")}>
+      <SelectField id={ids("product")} label="Interested service" optional error={errors.product?.message} {...register("product")}>
         <option value="">Not sure yet</option>
         {products.map((p) => (
           <option key={p.slug} value={p.slug}>
@@ -222,7 +222,7 @@ export function ContactForm({
       </div>
 
       <CheckboxField id={ids("consent")} error={errors.consent?.message} className="sm:col-span-2" {...register("consent")}>
-        I agree that Corvane may use these details to respond to my inquiry, as described in the{" "}
+        I agree that Quadgentics may use these details to respond to my inquiry, as described in the{" "}
         <Link href="/privacy-policy" className="font-semibold text-accent-strong underline underline-offset-2">
           Privacy Policy
         </Link>
@@ -243,7 +243,7 @@ export function ContactForm({
           )}
         >
           {isSubmitting && <Loader2 aria-hidden className="size-4 animate-spin" />}
-          {isSubmitting ? "Sending…" : (submitLabel ?? (variant === "demo" ? "Request a Demo" : "Send Message"))}
+          {isSubmitting ? "Sending…" : (submitLabel ?? (variant === "demo" ? "Get a Free Consultation" : "Send Message"))}
         </button>
       </div>
     </form>

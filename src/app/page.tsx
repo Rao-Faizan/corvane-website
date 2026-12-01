@@ -1,33 +1,25 @@
 import type { Metadata } from "next";
 
-import { CaseStudies } from "@/components/home/CaseStudies";
-import { Credibility } from "@/components/home/Credibility";
 import { FinalCTA } from "@/components/home/FinalCTA";
 import { Hero } from "@/components/home/Hero";
-import { ProcessSection } from "@/components/home/ProcessSection";
-import { ProductPortfolio } from "@/components/home/ProductPortfolio";
-import { SolutionsSection } from "@/components/home/SolutionsSection";
-import { WhyCorvane } from "@/components/home/WhyCorvane";
+import { Partnership } from "@/components/home/Partnership";
+import { ServicesSection } from "@/components/home/ServicesSection";
+import { WhyChooseUs } from "@/components/home/WhyChooseUs";
 import { JsonLd } from "@/components/shared/JsonLd";
-import { getCaseStudies, getProducts, getSiteSettings, getSolutions } from "@/lib/content";
+import { getSiteSettings } from "@/lib/content";
 import { pageMetadata } from "@/lib/seo";
 import { absoluteUrl } from "@/lib/site-url";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Corvane Consulting — Business Systems. Intelligent Solutions.",
+  title: "Quadgentics — We Build for the Future",
   description:
-    "Enterprise software and AI solutions for mid-market and enterprise organisations in Pakistan and the GCC: HRMS, CRM, business intelligence, workflow, document AI, AI assistants and computer vision.",
+    "Quadgentics is a Karachi-based software house building innovative digital products through AI, software development, automation and creative design.",
   path: "/",
   absoluteTitle: true,
 });
 
 export default async function HomePage() {
-  const [products, solutions, studies, settings] = await Promise.all([
-    getProducts(),
-    getSolutions(),
-    getCaseStudies(),
-    getSiteSettings(),
-  ]);
+  const settings = await getSiteSettings();
 
   return (
     <>
@@ -37,7 +29,7 @@ export default async function HomePage() {
           "@type": "Organization",
           name: settings.companyName,
           url: absoluteUrl("/"),
-          logo: absoluteUrl("/icon.svg"),
+          logo: absoluteUrl("/logo-icon.png"),
           description: settings.description,
           slogan: settings.tagline,
           areaServed: settings.markets,
@@ -46,12 +38,13 @@ export default async function HomePage() {
         }}
       />
       <Hero />
-      <Credibility />
-      <ProductPortfolio products={products} />
-      <SolutionsSection solutions={solutions} products={products} />
-      <WhyCorvane />
-      <ProcessSection />
-      <CaseStudies studies={studies} />
+      <ServicesSection />
+      <WhyChooseUs />
+      <Partnership
+        tone="mist"
+        title="Better Together, Building What's Next."
+        body="Through our partnership with Antech Solution, we combine expertise and capabilities to deliver comprehensive technology and digital solutions."
+      />
       <FinalCTA />
     </>
   );

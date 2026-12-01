@@ -1,13 +1,20 @@
-export const productSlugs = ["people", "sales", "insights", "workflow", "docs", "brain", "vision"];
+export const serviceSlugs = [
+  "ai-machine-learning",
+  "ai-automation",
+  "web-development",
+  "mobile-app-development",
+  "custom-software-erp",
+  "saas-development",
+  "ui-ux-design",
+  "digital-marketing",
+  "cloud-solutions",
+  "content-creation",
+];
 
 export const routes = [
   "/",
-  "/products",
-  ...productSlugs.map((s) => `/products/${s}`),
-  "/solutions",
-  "/industries",
-  "/case-studies",
-  "/insights",
+  "/services",
+  ...serviceSlugs.map((s) => `/services/${s}`),
   "/about",
   "/contact",
   "/privacy-policy",

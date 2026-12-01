@@ -32,7 +32,7 @@ test("every internal link and in-page anchor resolves", async ({ page, request }
 });
 
 const widths = [375, 390, 768, 1024, 1440, 1920];
-const layoutRoutes = ["/", "/products", "/products/docs", "/solutions", "/industries", "/about", "/contact"];
+const layoutRoutes = ["/", "/services", "/services/ai-automation", "/about", "/contact"];
 
 for (const width of widths) {
   test(`no horizontal overflow at ${width}px`, async ({ page }) => {
@@ -47,7 +47,7 @@ for (const width of widths) {
 }
 
 test("images have alt text and form controls have labels", async ({ page }) => {
-  for (const route of ["/", "/contact", "/products/people"]) {
+  for (const route of ["/", "/contact", "/services/ai-machine-learning"]) {
     await page.goto(route);
     expect(await page.locator("img:not([alt])").count(), route).toBe(0);
     const unlabeled = await page

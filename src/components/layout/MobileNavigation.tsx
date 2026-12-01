@@ -6,17 +6,17 @@ import { useEffect, useRef, useState } from "react";
 
 import type { NavItem } from "@/content/navigation";
 
-import type { NavProduct } from "./Header";
+import type { NavService } from "./Header";
 
 export interface MobileNavigationProps {
-  products: NavProduct[];
+  services: NavService[];
   items: NavItem[];
   cta: NavItem;
   /** null while the current URL is still streaming in */
   pathname: string | null;
 }
 
-export function MobileNavigation({ products, items, cta, pathname }: MobileNavigationProps) {
+export function MobileNavigation({ services, items, cta, pathname }: MobileNavigationProps) {
   const [open, setOpen] = useState(false);
   const dialogRef = useRef<HTMLDialogElement>(null);
 
@@ -59,7 +59,7 @@ export function MobileNavigation({ products, items, cta, pathname }: MobileNavig
       >
         <div className="flex min-h-full flex-col px-5 pb-10 sm:px-8">
           <div className="flex h-[72px] shrink-0 items-center justify-between">
-            <span className="text-[1.1875rem] font-bold tracking-[-0.03em]">Corvane</span>
+            <span className="text-[1.1875rem] font-bold tracking-[-0.03em]">Quadgentics</span>
             <button
               type="button"
               aria-label="Close menu"
@@ -71,19 +71,19 @@ export function MobileNavigation({ products, items, cta, pathname }: MobileNavig
           </div>
 
           <nav aria-label="Mobile" className="mt-6">
-            <p className="mb-3 text-xs font-semibold tracking-[0.16em] text-accent uppercase">Products</p>
+            <p className="mb-3 text-xs font-semibold tracking-[0.16em] text-accent uppercase">Services</p>
             <ul className="grid grid-cols-1 gap-x-6 sm:grid-cols-2">
-              {products.map((p) => (
-                <li key={p.slug} className="border-b border-white/10">
-                  <Link href={`/products/${p.slug}`} className="flex items-baseline justify-between gap-4 py-3.5">
-                    <span className="text-lg font-semibold">{p.name}</span>
-                    <span className="text-xs text-ink-muted">{p.category}</span>
+              {services.map((s) => (
+                <li key={s.slug} className="border-b border-white/10">
+                  <Link href={`/services/${s.slug}`} className="flex items-baseline justify-between gap-4 py-3.5">
+                    <span className="text-lg font-semibold">{s.name}</span>
+                    <span className="text-xs text-ink-muted">{s.category}</span>
                   </Link>
                 </li>
               ))}
               <li className="border-b border-white/10">
-                <Link href="/products" className="block py-3.5 text-lg font-semibold text-accent">
-                  All products
+                <Link href="/services" className="block py-3.5 text-lg font-semibold text-accent">
+                  All services
                 </Link>
               </li>
             </ul>

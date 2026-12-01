@@ -15,7 +15,7 @@ export const caseStudy = {
     { name: "challenge", title: "Challenge", type: "text", rows: 5 },
     { name: "solution", title: "Solution", type: "text", rows: 5 },
     { name: "outcome", title: "Outcome (verified results only)", type: "text", rows: 5 },
-    { name: "productsUsed", title: "Products used", type: "array", of: [{ type: "reference", to: [{ type: "product" }] }] },
+    { name: "productsUsed", title: "Services used", type: "array", of: [{ type: "reference", to: [{ type: "service" }] }] },
     {
       name: "clientApproved",
       title: "Written client approval received",

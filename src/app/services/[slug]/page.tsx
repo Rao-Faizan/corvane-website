@@ -1,33 +1,32 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { notFound } from "next/navigation";
 
 import { FinalCTA } from "@/components/home/FinalCTA";
-import { ProductCTA } from "@/components/products/ProductCTA";
-import { ProductFAQ } from "@/components/products/ProductFAQ";
-import { FeatureGrid, ProductFeatures } from "@/components/products/ProductFeatures";
-import { ProductHero } from "@/components/products/ProductHero";
-import { ProductScreenshots } from "@/components/products/ProductScreenshots";
+import { ServiceCTA } from "@/components/services/ServiceCTA";
+import { ServiceFAQ } from "@/components/services/ServiceFAQ";
+import { FeatureGrid, ServiceFeatures } from "@/components/services/ServiceFeatures";
+import { ServiceHero } from "@/components/services/ServiceHero";
+import { ServiceScreenshots } from "@/components/services/ServiceScreenshots";
 import { JsonLd } from "@/components/shared/JsonLd";
 import { Section } from "@/components/shared/Section";
-import { getProduct, getProducts, getSolutions } from "@/lib/content";
+import { getService, getServices } from "@/lib/content";
 import { pageMetadata } from "@/lib/seo";
 import { absoluteUrl } from "@/lib/site-url";
 
 export async function generateStaticParams() {
-  const products = await getProducts();
-  return products.map((p) => ({ slug: p.slug }));
+  const services = await getServices();
+  return services.map((s) => ({ slug: s.slug }));
 }
 
-export async function generateMetadata({ params }: PageProps<"/products/[slug]">): Promise<Metadata> {
+export async function generateMetadata({ params }: PageProps<"/services/[slug]">): Promise<Metadata> {
   const { slug } = await params;
-  const product = await getProduct(slug);
-  if (!product) return { title: "Product not found" };
+  const service = await getService(slug);
+  if (!service) return { title: "Service not found" };
   return pageMetadata({
-    title: product.seoTitle ?? product.name,
-    description: product.seoDescription ?? product.description,
-    path: `/products/${product.slug}`,
-    absoluteTitle: Boolean(product.seoTitle),
+    title: service.seoTitle ?? service.name,
+    description: service.seoDescription ?? service.description,
+    path: `/services/${service.slug}`,
+    absoluteTitle: Boolean(service.seoTitle),
   });
 }
 
@@ -54,13 +53,12 @@ function ListSection({ id, eyebrow, title, items }: { id: string; eyebrow: strin
   );
 }
 
-export default async function ProductPage({ params }: PageProps<"/products/[slug]">) {
+export default async function ServicePage({ params }: PageProps<"/services/[slug]">) {
   const { slug } = await params;
-  const [product, products, solutions] = await Promise.all([getProduct(slug), getProducts(), getSolutions()]);
-  if (!product) notFound();
+  const [service, services] = await Promise.all([getService(slug), getServices()]);
+  if (!service) notFound();
 
-  const relatedSolutions = solutions.filter((s) => s.relatedProducts.includes(product.slug));
-  const productOptions = products.map(({ slug, name }) => ({ slug, name }));
+  const serviceOptions = services.map(({ slug, name }) => ({ slug, name }));
 
   return (
     <>
@@ -69,23 +67,22 @@ export default async function ProductPage({ params }: PageProps<"/products/[slug
           "@context": "https://schema.org",
           "@type": "BreadcrumbList",
           itemListElement: [
-            { "@type": "ListItem", position: 1, name: "Products", item: absoluteUrl("/products") },
-            { "@type": "ListItem", position: 2, name: product.name, item: absoluteUrl(`/products/${product.slug}`) },
+            { "@type": "ListItem", position: 1, name: "Services", item: absoluteUrl("/services") },
+            { "@type": "ListItem", position: 2, name: service.name, item: absoluteUrl(`/services/${service.slug}`) },
           ],
         }}
       />
-      <ProductHero product={product} />
+      <ServiceHero service={service} />
 
-      {/* Challenges + overview */}
       <Section labelledBy="challenge-title">
         <div className="grid gap-16 lg:grid-cols-12 lg:gap-12">
           <div className="lg:col-span-5">
             <p className="eyebrow mb-6">The challenge</p>
             <h2 id="challenge-title" className="text-headline font-semibold text-balance">
-              Where organisations get stuck.
+              Where businesses get stuck.
             </h2>
             <ul className="mt-10 border-t border-line">
-              {product.challenges.map((c) => (
+              {service.challenges.map((c) => (
                 <li key={c} className="reveal border-b border-line py-5 text-lg">
                   {c}
                 </li>
@@ -94,52 +91,35 @@ export default async function ProductPage({ params }: PageProps<"/products/[slug
           </div>
           <div className="lg:col-span-6 lg:col-start-7">
             <p className="eyebrow mb-6">Overview</p>
-            <p className="text-title font-medium text-pretty">{product.overview}</p>
-            {relatedSolutions.length > 0 && (
-              <div className="mt-12">
-                <p className="text-sm font-semibold">Part of these solutions</p>
-                <ul className="mt-4 flex flex-wrap gap-3">
-                  {relatedSolutions.map((s) => (
-                    <li key={s.slug}>
-                      <Link
-                        href={`/solutions#${s.slug}`}
-                        className="inline-flex rounded-full border border-line px-4 py-2 text-sm font-medium transition-colors hover:border-ink"
-                      >
-                        {s.title}
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            )}
+            <p className="text-title font-medium text-pretty">{service.overview}</p>
           </div>
         </div>
       </Section>
 
-      <ProductFeatures features={product.features} />
-      <ProductScreenshots product={product} />
+      <ServiceFeatures features={service.features} />
+      <ServiceScreenshots service={service} />
 
-      {product.useCases.length > 0 && (
+      {service.useCases.length > 0 && (
         <Section tone="mist" labelledBy="usecases-title">
-          <p className="eyebrow mb-6">Use cases</p>
+          <p className="eyebrow mb-6">What&apos;s included</p>
           <h2 id="usecases-title" className="max-w-3xl text-headline font-semibold text-balance">
-            Where {product.name} can help.
+            Where {service.name} can help.
           </h2>
           <div className="mt-14">
-            <FeatureGrid items={product.useCases} />
+            <FeatureGrid items={service.useCases} />
           </div>
         </Section>
       )}
 
-      <ListSection id="integrations-title" eyebrow="Integrations" title="Works with" items={product.integrations} />
-      <ListSection id="deployment-title" eyebrow="Deployment" title="Deployment options" items={product.deployment} />
+      <ListSection id="integrations-title" eyebrow="Integrations" title="Works with" items={service.integrations} />
+      <ListSection id="deployment-title" eyebrow="Deployment" title="Deployment options" items={service.deployment} />
 
-      <ProductFAQ items={product.faq} />
-      <ProductCTA product={product} products={productOptions} />
+      <ServiceFAQ items={service.faq} />
+      <ServiceCTA service={service} services={serviceOptions} />
       <FinalCTA
         title="Looking at the bigger picture?"
-        description="Most organisations combine several systems. We'll help you plan how they fit together."
-        ctaLabel="Talk to Our Team"
+        description="Most projects combine several services. We'll help you plan how they fit together."
+        ctaLabel="Get a Free Consultation"
       />
     </>
   );

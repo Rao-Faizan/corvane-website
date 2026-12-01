@@ -9,9 +9,9 @@ interface FinalCTAProps {
 }
 
 export function FinalCTA({
-  title = "Let's Build a Smarter Business.",
-  description = "Tell us about your operations and goals. We'll show you where better systems and practical AI can make a difference.",
-  ctaLabel = "Discuss Your Project",
+  title = "Have an Idea? Let's Build It.",
+  description = "Let's discuss your project and turn your vision into reality.",
+  ctaLabel = "Contact Our Team",
   ctaHref = "/contact",
 }: FinalCTAProps) {
   return (

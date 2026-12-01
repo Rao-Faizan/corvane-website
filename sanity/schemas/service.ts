@@ -1,8 +1,8 @@
 import { orderField, seoFields, slugField, titleDescriptionItem } from "./shared";
 
-export const product = {
-  name: "product",
-  title: "Product",
+export const service = {
+  name: "service",
+  title: "Service",
   type: "document",
   groups: [
     { name: "content", title: "Content", default: true },

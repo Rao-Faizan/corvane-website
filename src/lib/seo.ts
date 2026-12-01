@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import { siteSettings } from "@/content/site";
 
 /** Page-level openGraph replaces the inherited file-based image, so reference it explicitly. */
-const ogImage = { url: "/opengraph-image", width: 1200, height: 630, alt: "Corvane Consulting" };
+const ogImage = { url: "/opengraph-image", width: 1200, height: 630, alt: "Quadgentics" };
 
 interface PageMetaInput {
   title: string;

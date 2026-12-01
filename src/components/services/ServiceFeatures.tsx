@@ -17,7 +17,7 @@ export function FeatureGrid({ items }: { items: Feature[] }) {
 }
 
 /** Verified features only — the section disappears when the list is empty. */
-export function ProductFeatures({ features }: { features: Feature[] }) {
+export function ServiceFeatures({ features }: { features: Feature[] }) {
   if (features.length === 0) return null;
   return (
     <section aria-labelledby="features-title" className="bg-paper py-20 sm:py-28">

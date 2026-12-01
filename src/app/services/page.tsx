@@ -1,42 +1,40 @@
 import type { Metadata } from "next";
 
 import { FinalCTA } from "@/components/home/FinalCTA";
-import { CustomSystemsCard } from "@/components/home/ProductPortfolio";
-import { ProductCard } from "@/components/products/ProductCard";
+import { ServiceCard } from "@/components/services/ServiceCard";
 import { PageHero } from "@/components/shared/PageHero";
 import { Section } from "@/components/shared/Section";
-import { getProducts } from "@/lib/content";
+import { getServices } from "@/lib/content";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Products",
+  title: "Services",
   description:
-    "The Corvane product portfolio: HRMS, CRM, business intelligence, workflow management, document AI, AI assistants and computer vision.",
-  path: "/products",
+    "From intelligent automation to custom software, Quadgentics provides digital solutions that help businesses work smarter and grow faster.",
+  path: "/services",
 });
 
-export default async function ProductsPage() {
-  const products = await getProducts();
+export default async function ServicesPage() {
+  const services = await getServices();
   return (
     <>
       <PageHero
-        eyebrow="Product portfolio"
-        title="Business systems that work as one."
-        description="Each Corvane product family addresses a core area of the business. Together they form a connected foundation for operations and decisions."
+        eyebrow="Our Services"
+        title="Technology built to help you grow."
+        description="From intelligent automation to custom software, we provide digital solutions that help businesses work smarter and grow faster."
       />
       <Section>
-        <h2 className="sr-only">All products</h2>
+        <h2 className="sr-only">All services</h2>
         <div className="grid gap-x-8 gap-y-16 sm:grid-cols-2 lg:grid-cols-3">
-          {products.map((p) => (
-            <ProductCard key={p.slug} {...p} />
+          {services.map((s) => (
+            <ServiceCard key={s.slug} {...s} />
           ))}
-          <CustomSystemsCard />
         </div>
       </Section>
       <FinalCTA
-        title="Not sure where to start?"
-        description="Tell us about the problem you're solving. We'll recommend the right combination of products and services."
-        ctaLabel="Talk to Our Team"
+        title="Let's Find the Right Solution for Your Business."
+        description="Tell us your requirements and we'll help you choose the right approach."
+        ctaLabel="Get a Free Consultation"
       />
     </>
   );

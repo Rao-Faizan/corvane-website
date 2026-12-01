@@ -1,6 +1,6 @@
 import { NextResponse, type NextRequest } from "next/server";
 
-import { getProducts } from "@/lib/content";
+import { getServices } from "@/lib/content";
 import { configuredChannels, deliverInquiry } from "@/lib/inquiry/deliver";
 import { inquiryRequestSchema } from "@/lib/inquiry/schema";
 import { checkSpam, createRateLimiter } from "@/lib/inquiry/spam";
@@ -72,11 +72,11 @@ export async function POST(req: NextRequest) {
     return json(200, { ok: true });
   }
 
-  const products = await getProducts();
+  const services = await getServices();
   let productName: string | null = null;
   if (inquiry.product) {
-    const match = products.find((p) => p.slug === inquiry.product);
-    if (!match) return json(422, { error: "validation_failed", fieldErrors: { product: "Select a valid product" } });
+    const match = services.find((s) => s.slug === inquiry.product);
+    if (!match) return json(422, { error: "validation_failed", fieldErrors: { product: "Select a valid service" } });
     productName = match.name;
   }
 

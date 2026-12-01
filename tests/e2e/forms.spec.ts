@@ -24,7 +24,7 @@ async function fillValid(page: Page, company: string) {
   await page.getByLabel("Company").fill(company);
   await page.getByLabel("Country").selectOption("Pakistan");
   await page.getByLabel(/^(Message|What would you like to see\?)$/).fill("Automated end-to-end test submission.");
-  await page.getByLabel(/I agree that Corvane/).check();
+  await page.getByLabel(/I agree that Quadgentics/).check();
 }
 
 test.describe.configure({ mode: "serial" });
@@ -56,20 +56,20 @@ test("contact form submits and the inquiry is actually recorded", async ({ page 
   expect(entry).toMatchObject({ inquiryType: "partnership", country: "Pakistan", email: "test.person@example.com" });
 });
 
-test("demo request from a product page preselects the product", async ({ page }) => {
-  const company = `E2E Demo ${Date.now()}`;
-  await page.goto("/products/docs");
-  await page.getByRole("link", { name: "Request a Demo" }).first().click();
-  const form = page.locator("#request-demo");
-  await expect(form.getByLabel("Interested product")).toHaveValue("docs");
+test("consultation request from a service page preselects the service", async ({ page }) => {
+  const company = `E2E Consultation ${Date.now()}`;
+  await page.goto("/services/web-development");
+  await page.getByRole("link", { name: "Get a Free Consultation" }).first().click();
+  const form = page.locator("#get-consultation");
+  await expect(form.getByLabel("Interested service")).toHaveValue("web-development");
   await expect(form.getByLabel("Inquiry type")).toHaveCount(0);
   await fillValid(page, company);
   await page.waitForTimeout(3200);
-  await form.getByRole("button", { name: "Request a Demo" }).click();
+  await form.getByRole("button", { name: "Get a Free Consultation" }).click();
   await expect(form.getByRole("status")).toContainText("received");
 
   const entry = (await readLog()).find((r) => r.company === company);
-  expect(entry).toMatchObject({ inquiryType: "demo", product: "docs", productName: "Corvane Docs" });
+  expect(entry).toMatchObject({ inquiryType: "demo", product: "web-development", productName: "Web Development" });
 });
 
 test.describe("inquiry API", () => {
@@ -91,7 +91,7 @@ test.describe("inquiry API", () => {
     expect((await res.json()).fieldErrors.email).toBeTruthy();
   });
 
-  test("rejects unknown products", async ({ request }) => {
+  test("rejects unknown services", async ({ request }) => {
     const res = await request.post("/api/inquiry", { data: { ...body, product: "made-up" } });
     expect(res.status()).toBe(422);
   });

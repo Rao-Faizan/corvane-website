@@ -3,23 +3,20 @@ export interface NavItem {
   href: string;
 }
 
-/** Primary navigation. Products are rendered as a dropdown from product data. */
+/** Primary navigation. Services are rendered as a dropdown from service data. */
 export const primaryNav: NavItem[] = [
-  { label: "Solutions", href: "/solutions" },
-  { label: "Industries", href: "/industries" },
-  { label: "Case Studies", href: "/case-studies" },
-  { label: "Insights", href: "/insights" },
-  { label: "About", href: "/about" },
+  { label: "About & Projects", href: "/about" },
   { label: "Contact", href: "/contact" },
 ];
 
-export const consultationCta: NavItem = { label: "Book a Consultation", href: "/contact?type=enterprise" };
+export const consultationCta: NavItem = { label: "Get Started", href: "/contact" };
 
+/** Footer "Quick Links". */
 export const companyNav: NavItem[] = [
-  { label: "About", href: "/about" },
-  { label: "Industries", href: "/industries" },
-  { label: "Case Studies", href: "/case-studies" },
-  { label: "Insights", href: "/insights" },
+  { label: "Home", href: "/" },
+  { label: "Services", href: "/services" },
+  { label: "About Us", href: "/about" },
+  { label: "Projects", href: "/about#projects" },
   { label: "Contact", href: "/contact" },
 ];
 

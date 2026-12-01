@@ -7,16 +7,16 @@ import { useEffect, useId, useRef, useState } from "react";
 import type { NavItem } from "@/content/navigation";
 import { cn } from "@/lib/utils";
 
-import type { NavProduct } from "./Header";
+import type { NavService } from "./Header";
 
 export interface DesktopNavProps {
-  products: NavProduct[];
+  services: NavService[];
   items: NavItem[];
   /** null while the current URL is still streaming in */
   pathname: string | null;
 }
 
-export function DesktopNav({ products, items, pathname }: DesktopNavProps) {
+export function DesktopNav({ services, items, pathname }: DesktopNavProps) {
   const [open, setOpen] = useState(false);
   const menuId = useId();
   const wrapperRef = useRef<HTMLDivElement>(null);
@@ -72,9 +72,9 @@ export function DesktopNav({ products, items, pathname }: DesktopNavProps) {
               aria-expanded={open}
               aria-controls={menuId}
               onClick={() => setOpen((v) => !v)}
-              className={cn(linkClass(isActive("/products")), "inline-flex items-center gap-1.5")}
+              className={cn(linkClass(isActive("/services")), "inline-flex items-center gap-1.5")}
             >
-              Products
+              Services
               <ChevronDown aria-hidden className={cn("size-4 transition-transform", open && "rotate-180")} />
             </button>
             <div
@@ -83,23 +83,23 @@ export function DesktopNav({ products, items, pathname }: DesktopNavProps) {
               className="absolute top-[calc(100%+14px)] left-1/2 w-[560px] -translate-x-1/2 rounded-lg border border-line bg-white p-3 shadow-[0_24px_60px_-20px_rgb(16_24_39/0.25)]"
             >
               <ul className="grid grid-cols-2 gap-1">
-                {products.map((p) => (
-                  <li key={p.slug}>
+                {services.map((s) => (
+                  <li key={s.slug}>
                     <Link
-                      href={`/products/${p.slug}`}
+                      href={`/services/${s.slug}`}
                       className="block rounded-md px-4 py-3 transition-colors hover:bg-mist focus-visible:bg-mist"
                     >
-                      <span className="block text-[0.9375rem] font-semibold text-ink">{p.name}</span>
-                      <span className="block text-sm text-muted">{p.category}</span>
+                      <span className="block text-[0.9375rem] font-semibold text-ink">{s.name}</span>
+                      <span className="block text-sm text-muted">{s.category}</span>
                     </Link>
                   </li>
                 ))}
               </ul>
               <Link
-                href="/products"
+                href="/services"
                 className="mt-2 flex items-center justify-between rounded-md bg-mist px-4 py-3 text-sm font-semibold text-ink hover:bg-line"
               >
-                View the full portfolio <span aria-hidden>→</span>
+                View all services <span aria-hidden>→</span>
               </Link>
             </div>
           </div>

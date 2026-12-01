@@ -10,9 +10,9 @@ const valid = {
   company: "Example Industries",
   phone: "+92 300 1234567",
   country: "Pakistan",
-  product: "people",
+  product: "ai-automation",
   inquiryType: "demo",
-  message: "We would like to see the HR system for 400 staff.",
+  message: "We would like to see a walkthrough of the AI automation service.",
   consent: true,
 };
 
@@ -93,10 +93,10 @@ describe("email building", () => {
     );
     const { html, text, subject } = buildEmail(
       inquirySchema.parse({ ...valid, message: "<img src=x onerror=alert(1)>" }),
-      "Corvane People",
+      "AI Automation",
     );
     expect(html).not.toContain("<img");
     expect(text).toContain("<img src=x"); // plain-text part keeps content verbatim
-    expect(subject).toContain("Product Demo");
+    expect(subject).toContain("Free Consultation");
   });
 });

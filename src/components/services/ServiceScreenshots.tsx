@@ -19,8 +19,8 @@ function VideoEmbed({ src, title }: { src: string; title: string }) {
 }
 
 /** Approved screenshots and demo video only. Hidden when neither exists. */
-export function ProductScreenshots({ product }: { product: Product }) {
-  const { screenshots, demoVideo, name } = product;
+export function ServiceScreenshots({ service }: { service: Product }) {
+  const { screenshots, demoVideo, name } = service;
   if (screenshots.length === 0 && !demoVideo) return null;
   return (
     <Section tone="mist" labelledBy="screens-title">

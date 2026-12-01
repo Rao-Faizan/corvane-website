@@ -5,7 +5,7 @@ interface DemoRequestFormProps {
   productSlug?: string;
 }
 
-/** Demo request: the contact flow fixed to "Product Demo", with the product preselected. */
+/** Consultation request: the contact flow fixed to "Free Consultation", with the service preselected. */
 export function DemoRequestForm({ products, productSlug }: DemoRequestFormProps) {
   return <ContactForm variant="demo" products={products} defaultProduct={productSlug} defaultInquiryType="demo" />;
 }

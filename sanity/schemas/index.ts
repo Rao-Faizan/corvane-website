@@ -1,5 +1,5 @@
 /**
- * Sanity Studio schema definitions for the Corvane website.
+ * Sanity Studio schema definitions for the Quadgentics website.
  *
  * These are plain schema objects (no `sanity` package needed in the website).
  * In a Sanity Studio project (`npm create sanity@latest`), copy this folder and:
@@ -11,12 +11,9 @@
  * src/types/content.ts. Drafts vs published is handled natively by Sanity;
  * the website reads the `published` perspective only.
  */
-import { article } from "./article";
 import { caseStudy } from "./caseStudy";
 import { faq } from "./faq";
-import { industry } from "./industry";
-import { product } from "./product";
+import { service } from "./service";
 import { siteSettings } from "./siteSettings";
-import { solution } from "./solution";
 
-export const schemaTypes = [product, solution, industry, caseStudy, article, faq, siteSettings];
+export const schemaTypes = [service, caseStudy, faq, siteSettings];

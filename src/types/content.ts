@@ -69,28 +69,6 @@ export interface Product {
   seoDescription?: string;
 }
 
-export interface Solution {
-  title: string;
-  slug: string;
-  summary: string;
-  /** Business problem framing */
-  problem: string;
-  /** How Corvane approaches it */
-  approach: string[];
-  /** Slugs of related products */
-  relatedProducts: string[];
-}
-
-export interface Industry {
-  name: string;
-  slug: string;
-  summary: string;
-  /** Common operational priorities in the industry — not claims of past work */
-  priorities: string[];
-  /** Slugs of relevant solutions */
-  relatedSolutions: string[];
-}
-
 export interface CaseStudy {
   title: string;
   slug: string;
@@ -105,19 +83,6 @@ export interface CaseStudy {
   clientApproved: boolean;
   isPublished: boolean;
   publishedAt: string;
-  seoTitle?: string;
-  seoDescription?: string;
-}
-
-export interface Article {
-  title: string;
-  slug: string;
-  excerpt: string;
-  author: string;
-  publishedAt: string;
-  /** Plain paragraphs. Rich text arrives via Sanity portable text → paragraphs. */
-  body: string[];
-  isPublished: boolean;
   seoTitle?: string;
   seoDescription?: string;
 }

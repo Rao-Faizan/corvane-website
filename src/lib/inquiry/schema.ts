@@ -7,7 +7,7 @@ import { z } from "zod";
 
 export const inquiryTypes = [
   { value: "general", label: "General Inquiry" },
-  { value: "demo", label: "Product Demo" },
+  { value: "demo", label: "Free Consultation" },
   { value: "enterprise", label: "Enterprise Solution" },
   { value: "partnership", label: "Partnership" },
   { value: "other", label: "Other" },

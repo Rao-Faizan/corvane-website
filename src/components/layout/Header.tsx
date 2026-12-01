@@ -10,9 +10,9 @@ import { Logo } from "./Logo";
 import { MobileNavigation } from "./MobileNavigation";
 import { RoutedDesktopNav, RoutedMobileNavigation } from "./RoutedNav";
 
-export type NavProduct = Pick<Product, "name" | "slug" | "category">;
+export type NavService = Pick<Product, "name" | "slug" | "category">;
 
-export function Header({ products }: { products: NavProduct[] }) {
+export function Header({ services }: { services: NavService[] }) {
   return (
     <header className="fixed inset-x-0 top-0 z-50 border-b border-line bg-white">
       <a
@@ -23,17 +23,17 @@ export function Header({ products }: { products: NavProduct[] }) {
       </a>
       <Container className="flex h-[72px] items-center justify-between gap-6">
         <Logo />
-        <Suspense fallback={<DesktopNav products={products} items={primaryNav} pathname={null} />}>
-          <RoutedDesktopNav products={products} items={primaryNav} />
+        <Suspense fallback={<DesktopNav services={services} items={primaryNav} pathname={null} />}>
+          <RoutedDesktopNav services={services} items={primaryNav} />
         </Suspense>
         <div className="flex items-center gap-3">
           <ButtonLink href={consultationCta.href} className="hidden min-h-11 px-5 text-sm xl:inline-flex" icon={false}>
             {consultationCta.label}
           </ButtonLink>
           <Suspense
-            fallback={<MobileNavigation products={products} items={primaryNav} cta={consultationCta} pathname={null} />}
+            fallback={<MobileNavigation services={services} items={primaryNav} cta={consultationCta} pathname={null} />}
           >
-            <RoutedMobileNavigation products={products} items={primaryNav} cta={consultationCta} />
+            <RoutedMobileNavigation services={services} items={primaryNav} cta={consultationCta} />
           </Suspense>
         </div>
       </Container>

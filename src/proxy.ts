@@ -3,12 +3,12 @@ import { NextResponse, type NextRequest } from "next/server";
 import { getPublicSlugs, type Collection } from "@/lib/content/slugs";
 
 /**
- * Returns a genuine HTTP 404 for unknown product / case study / article slugs.
+ * Returns a genuine HTTP 404 for unknown service / project slugs.
  * Rewriting to a path with no route renders the branded not-found page with
  * status 404 before any streaming begins.
  */
 export const config = {
-  matcher: ["/products/:slug", "/case-studies/:slug", "/insights/:slug"],
+  matcher: ["/services/:slug", "/projects/:slug"],
 };
 
 export async function proxy(request: NextRequest) {

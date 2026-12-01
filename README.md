@@ -1,6 +1,6 @@
-# Corvane Consulting — Website
+# Quadgentics — Website
 
-Business Systems. Intelligent Solutions.
+We Build for the Future.
 
 Next.js 16 (App Router, Cache Components) · TypeScript · Tailwind CSS v4 · React Hook Form + Zod · optional Sanity CMS · Resend.
 
@@ -46,4 +46,4 @@ To test the contact form locally without email credentials, set an absolute `INQ
 | [docs/LAUNCH_CHECKLIST.md](docs/LAUNCH_CHECKLIST.md) | Go-live checklist |
 | [docs/IMPLEMENTATION_PROGRESS.md](docs/IMPLEMENTATION_PROGRESS.md) | Phase status and pending work |
 
-> Content rule: never publish unverified product features, invented clients, testimonials, metrics or certifications. The unit tests include guardrails for this.
+> Content rule: never publish unverified service features, invented clients, testimonials, metrics or certifications. The unit tests include guardrails for this.

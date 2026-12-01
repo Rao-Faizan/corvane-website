@@ -19,7 +19,7 @@ export function FAQList({ items }: { items: FAQItem[] }) {
   );
 }
 
-export function ProductFAQ({ items }: { items: FAQItem[] }) {
+export function ServiceFAQ({ items }: { items: FAQItem[] }) {
   if (items.length === 0) return null;
   return (
     <section aria-labelledby="faq-title" className="bg-paper py-20 sm:py-28">

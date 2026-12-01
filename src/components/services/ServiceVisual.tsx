@@ -2,13 +2,13 @@ import type { ProductVisualKind } from "@/types/content";
 import { cn } from "@/lib/utils";
 
 /**
- * Abstract schematic illustrations, one per product family.
- * These are deliberately NOT screenshots and make no claim about the real UI.
- * Replace with approved product screenshots once verified.
+ * Abstract schematic illustrations, one per service.
+ * These are deliberately NOT screenshots and make no claim about real work.
+ * Replace with approved project screenshots once available.
  */
 
 const INK = "#101827";
-const ACCENT = "#16A6A1";
+const ACCENT = "#1070FF";
 
 interface Palette {
   bg: string;
@@ -196,13 +196,13 @@ const drawings: Record<ProductVisualKind, (props: { c: Palette }) => React.JSX.E
   vision: Vision,
 };
 
-interface ProductVisualProps {
+interface ServiceVisualProps {
   kind: ProductVisualKind;
   tone?: "light" | "dark";
   className?: string;
 }
 
-export function ProductVisual({ kind, tone = "light", className }: ProductVisualProps) {
+export function ServiceVisual({ kind, tone = "light", className }: ServiceVisualProps) {
   const c = palettes[tone];
   const Drawing = drawings[kind] ?? Workflow; // fallback if CMS content omits the illustration
   return (

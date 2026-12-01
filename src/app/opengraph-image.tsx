@@ -1,8 +1,13 @@
+import { readFileSync } from "node:fs";
+import path from "node:path";
+
 import { ImageResponse } from "next/og";
 
-export const alt = "Corvane Consulting — Business Systems. Intelligent Solutions.";
+export const alt = "Quadgentics — We Build for the Future";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
+
+const logoDataUrl = `data:image/png;base64,${readFileSync(path.join(process.cwd(), "public", "logo-icon.png")).toString("base64")}`;
 
 /** Typographic social card shared by all pages unless a route overrides it. */
 export default function OpengraphImage() {
@@ -22,19 +27,17 @@ export default function OpengraphImage() {
         }}
       >
         <div style={{ display: "flex", alignItems: "center", gap: 18 }}>
-          <div style={{ width: 44, height: 44, background: "#FFFFFF", borderRadius: 5, display: "flex", position: "relative" }}>
-            <div style={{ position: "absolute", right: 6, bottom: 6, width: 10, height: 10, background: "#16A6A1" }} />
-          </div>
-          <div style={{ fontSize: 34, fontWeight: 700, letterSpacing: -1 }}>Corvane</div>
+          {/* eslint-disable-next-line @next/next/no-img-element -- next/og requires a plain <img> */}
+          <img src={logoDataUrl} width={48} height={52} alt="" />
+          <div style={{ fontSize: 34, fontWeight: 700, letterSpacing: -1 }}>Quadgentics</div>
         </div>
         <div style={{ display: "flex", flexDirection: "column" }}>
-          <div style={{ fontSize: 84, fontWeight: 700, letterSpacing: -3, lineHeight: 1 }}>Build Smarter.</div>
-          <div style={{ fontSize: 84, fontWeight: 700, letterSpacing: -3, lineHeight: 1 }}>Operate Better.</div>
-          <div style={{ fontSize: 84, fontWeight: 700, letterSpacing: -3, lineHeight: 1, color: "#16A6A1" }}>
-            Grow Faster.
+          <div style={{ fontSize: 84, fontWeight: 700, letterSpacing: -3, lineHeight: 1 }}>We Build</div>
+          <div style={{ fontSize: 84, fontWeight: 700, letterSpacing: -3, lineHeight: 1, color: "#9b7cf0" }}>
+            for the Future.
           </div>
         </div>
-        <div style={{ fontSize: 26, color: "#A3ACBD" }}>Business Systems. Intelligent Solutions.</div>
+        <div style={{ fontSize: 26, color: "#A3ACBD" }}>AI &bull; Web &bull; Mobile &bull; Cloud &bull; Automation</div>
       </div>
     ),
     size,

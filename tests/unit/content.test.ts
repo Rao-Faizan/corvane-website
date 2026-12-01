@@ -1,18 +1,16 @@
 import { describe, expect, it } from "vitest";
 
-import { industries } from "@/content/industries";
 import { companyNav, consultationCta, legalNav, primaryNav } from "@/content/navigation";
-import { products } from "@/content/products";
-import { articles, caseStudies, siteSettings } from "@/content/site";
-import { solutions } from "@/content/solutions";
-import { isArticlePublic, isCaseStudyPublic, isProductPublic } from "@/lib/content/rules";
-import type { Article, CaseStudy } from "@/types/content";
+import { services } from "@/content/services";
+import { caseStudies, siteSettings } from "@/content/site";
+import { isCaseStudyPublic, isProductPublic } from "@/lib/content/rules";
+import type { CaseStudy } from "@/types/content";
 
 const unique = (values: string[]) => new Set(values).size === values.length;
 
 describe("publication rules", () => {
-  const base = products[0]!;
-  it("hides unpublished and not-approved products", () => {
+  const base = services[0]!;
+  it("hides unpublished and not-approved services", () => {
     expect(isProductPublic({ ...base, isPublished: false })).toBe(false);
     expect(isProductPublic({ ...base, readiness: "not-approved" })).toBe(false);
     expect(isProductPublic({ ...base, isPublished: true, readiness: "demo-ready" })).toBe(true);
@@ -22,37 +20,21 @@ describe("publication rules", () => {
     expect(isCaseStudyPublic(study)).toBe(false);
     expect(isCaseStudyPublic({ ...study, clientApproved: true })).toBe(true);
   });
-  it("respects article publication", () => {
-    expect(isArticlePublic({ isPublished: false } as Article)).toBe(false);
-  });
 });
 
 describe("content integrity", () => {
   it("has unique slugs", () => {
-    expect(unique(products.map((p) => p.slug))).toBe(true);
-    expect(unique(solutions.map((s) => s.slug))).toBe(true);
-    expect(unique(industries.map((i) => i.slug))).toBe(true);
-  });
-
-  it("solutions only reference existing products", () => {
-    const slugs = new Set(products.map((p) => p.slug));
-    for (const s of solutions) for (const ref of s.relatedProducts) expect(slugs.has(ref), `${s.slug} -> ${ref}`).toBe(true);
-  });
-
-  it("industries only reference existing solutions", () => {
-    const slugs = new Set(solutions.map((s) => s.slug));
-    for (const i of industries)
-      for (const ref of i.relatedSolutions) expect(slugs.has(ref), `${i.slug} -> ${ref}`).toBe(true);
+    expect(unique(services.map((s) => s.slug))).toBe(true);
   });
 
   // Guardrail from the brief: never advertise unverified capabilities.
-  it("unverified products carry no feature, integration, deployment, screenshot or video claims", () => {
-    for (const p of products.filter((x) => x.readiness === "development-required")) {
-      expect(p.features, p.slug).toHaveLength(0);
-      expect(p.integrations, p.slug).toHaveLength(0);
-      expect(p.deployment, p.slug).toHaveLength(0);
-      expect(p.screenshots, p.slug).toHaveLength(0);
-      expect(p.demoVideo, p.slug).toBeUndefined();
+  it("services carry no feature, integration, deployment, screenshot or video claims until verified", () => {
+    for (const s of services) {
+      expect(s.features, s.slug).toHaveLength(0);
+      expect(s.integrations, s.slug).toHaveLength(0);
+      expect(s.deployment, s.slug).toHaveLength(0);
+      expect(s.screenshots, s.slug).toHaveLength(0);
+      expect(s.demoVideo, s.slug).toBeUndefined();
     }
   });
 
@@ -66,24 +48,9 @@ describe("content integrity", () => {
   });
 
   it("navigation targets are known routes", () => {
-    const routes = new Set([
-      "/",
-      "/products",
-      "/solutions",
-      "/industries",
-      "/case-studies",
-      "/insights",
-      "/about",
-      "/contact",
-      "/privacy-policy",
-      "/terms",
-    ]);
+    const routes = new Set(["/", "/services", "/about", "/contact", "/privacy-policy", "/terms"]);
     for (const item of [...primaryNav, ...companyNav, ...legalNav, consultationCta]) {
-      expect(routes.has(item.href.split("?")[0]!), item.href).toBe(true);
+      expect(routes.has(item.href.split("?")[0]!.split("#")[0]!), item.href).toBe(true);
     }
-  });
-
-  it("articles have valid dates", () => {
-    for (const a of articles) expect(Number.isNaN(Date.parse(a.publishedAt))).toBe(false);
   });
 });

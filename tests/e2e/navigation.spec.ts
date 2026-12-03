@@ -17,9 +17,9 @@ test.describe("desktop navigation", () => {
     await expect(trigger).toBeFocused();
 
     await trigger.click();
-    await nav.getByRole("link", { name: /Cloud Solutions/ }).click();
-    await expect(page).toHaveURL(/\/services\/cloud-solutions$/);
-    await expect(page.getByRole("heading", { level: 1 })).toHaveText("Cloud Solutions");
+    await nav.getByRole("link", { name: /SaaS Development/ }).click();
+    await expect(page).toHaveURL(/\/services\/saas-development$/);
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText("SaaS Development");
     await expect(trigger).toHaveAttribute("aria-expanded", "false");
   });
 

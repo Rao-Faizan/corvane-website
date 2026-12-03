@@ -160,7 +160,7 @@
 }
 
 /* ------------------------------------------------------------------
-   Hero — service constellation composition
+   Hero — technology ecosystem composition
 ------------------------------------------------------------------- */
 .hero-stage {
   perspective: 1600px;
@@ -185,18 +185,13 @@
     opacity: 0;
   }
 }
-.hero-orbit {
+/* Pointer-driven isometric tilt for the ecosystem visual: JS sets --tilt-x/--tilt-y,
+   this just smooths the transition back to rest. No keyframe animation here —
+   it would fight with the inline transform on every pointer move. */
+.hero-ecosystem-orbit {
   transform-style: preserve-3d;
-  transform: rotateX(8deg) rotateY(-10deg);
-  animation: hero-orbit-drift 14s ease-in-out infinite alternate;
-}
-@keyframes hero-orbit-drift {
-  from {
-    transform: rotateX(8deg) rotateY(-10deg);
-  }
-  to {
-    transform: rotateX(2deg) rotateY(6deg);
-  }
+  transform: rotateX(calc(10deg + var(--tilt-x, 0deg))) rotateY(calc(-12deg + var(--tilt-y, 0deg)));
+  transition: transform 0.5s var(--ease-out-quart);
 }
 .hero-node {
   animation: hero-float var(--hero-node-duration, 6s) ease-in-out infinite;
@@ -211,15 +206,26 @@
     transform: translate(-50%, -50%) translateZ(var(--hero-node-z, 0px)) translateY(-10px);
   }
 }
-.hero-core {
-  animation: hero-pulse 4s var(--ease-out-quart) infinite;
+.hero-hub {
+  animation: hero-hub-pulse var(--hero-node-duration, 7s) var(--ease-out-quart) infinite;
 }
-@keyframes hero-pulse {
+@keyframes hero-hub-pulse {
   0%,
   100% {
-    transform: translate(-50%, -50%) scale(1);
+    transform: translate(-50%, -50%) translateZ(var(--hero-node-z, 0px)) scale(1);
   }
   50% {
-    transform: translate(-50%, -50%) scale(1.08);
+    transform: translate(-50%, -50%) translateZ(var(--hero-node-z, 0px)) scale(1.05);
+  }
+}
+.hero-ring {
+  animation: hero-ring-spin 36s linear infinite;
+}
+@keyframes hero-ring-spin {
+  from {
+    transform: translate(-50%, -50%) rotate(0deg);
+  }
+  to {
+    transform: translate(-50%, -50%) rotate(360deg);
   }
 }

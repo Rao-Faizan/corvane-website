@@ -8,12 +8,9 @@ import { SectionHeading } from "@/components/shared/SectionHeading";
 const overview = [
   "AI & Automation",
   "Web Development",
-  "Mobile App Development",
   "Custom Software Development",
   "ERP & Business Solutions",
   "UI/UX & Graphic Design",
-  "Digital Marketing",
-  "Cloud Solutions",
 ];
 
 export function ServicesSection() {

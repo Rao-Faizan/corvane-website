@@ -14,10 +14,9 @@ interface FooterProps {
 const footerServices = [
   { label: "AI & Automation", href: "/services/ai-automation" },
   { label: "Web Development", href: "/services/web-development" },
-  { label: "Mobile Development", href: "/services/mobile-app-development" },
   { label: "Software Solutions", href: "/services/custom-software-erp" },
+  { label: "SaaS Development", href: "/services/saas-development" },
   { label: "Graphic Design", href: "/services/ui-ux-design" },
-  { label: "Digital Marketing", href: "/services/digital-marketing" },
 ];
 
 export function Footer({ settings }: FooterProps) {

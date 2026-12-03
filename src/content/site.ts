@@ -10,7 +10,7 @@ export const siteSettings: SiteSettings = {
     "Quadgentics is a Karachi-based software house focused on building innovative digital products and technology solutions through AI, software development, automation and creative design.",
   contactEmail: "info@quadgentics.com",
   contactPhone: "+92 310 2104511",
-  address: "Office 402, Business Center, Shahrah-e-Faisal, Karachi, Pakistan",
+  address: null,
   social: [],
   markets: ["Pakistan"],
 };

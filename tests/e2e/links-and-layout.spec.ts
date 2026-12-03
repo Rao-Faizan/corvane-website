@@ -47,7 +47,7 @@ for (const width of widths) {
 }
 
 test("images have alt text and form controls have labels", async ({ page }) => {
-  for (const route of ["/", "/contact", "/services/ai-machine-learning"]) {
+  for (const route of ["/", "/contact", "/services/ai-automation"]) {
     await page.goto(route);
     expect(await page.locator("img:not([alt])").count(), route).toBe(0);
     const unlabeled = await page

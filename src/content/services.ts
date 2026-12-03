@@ -2,7 +2,9 @@ import type { FAQItem, Product } from "@/types/content";
 
 /**
  * Local service content, sourced from "Quadgentics_Website_Content.docx"
- * (the "2. SERVICES PAGE" section, 10 services).
+ * (the "2. SERVICES PAGE" section). Mobile App Development, Digital
+ * Marketing, Cloud Solutions, AI & Machine Learning and Content Creation &
+ * AI Video were removed at the client's request.
  *
  * The brief gives one line per service; the copy below expands on that to
  * describe the general business area each one covers, not specific verified
@@ -30,40 +32,6 @@ const sharedFaq: FAQItem[] = [
 ];
 
 export const services: Product[] = [
-  {
-    name: "AI & Machine Learning",
-    slug: "ai-machine-learning",
-    tagline: "Intelligent systems that learn from your data.",
-    description:
-      "Intelligent AI solutions designed to improve business operations, automate processes and unlock new possibilities.",
-    category: "AI & ML",
-    readiness: "production-ready",
-    isPublished: true,
-    visual: "brain",
-    challenges: [
-      "Valuable data sitting unused because there's no model built around it",
-      "Manual decisions that could be supported by predictive insights",
-      "Uncertainty about where AI can realistically help the business",
-    ],
-    overview:
-      "We design and build AI and machine learning solutions around specific business problems, from predictive models to intelligent systems that support decisions.",
-    features: [],
-    useCases: [
-      { title: "Predictive models", description: "Building models that forecast outcomes from your own operational data." },
-      {
-        title: "Process intelligence",
-        description: "Applying machine learning to processes that currently rely on manual judgement.",
-      },
-      { title: "AI strategy", description: "Identifying where AI can realistically improve a specific business process." },
-    ],
-    integrations: [],
-    screenshots: [],
-    deployment: [],
-    faq: sharedFaq,
-    seoTitle: "AI & Machine Learning — Quadgentics",
-    seoDescription:
-      "Intelligent AI solutions designed to improve business operations, automate processes and unlock new possibilities.",
-  },
   {
     name: "AI Automation",
     slug: "ai-automation",
@@ -125,39 +93,6 @@ export const services: Product[] = [
     seoTitle: "Web Development — Quadgentics",
     seoDescription:
       "Modern, responsive and high-performance websites and web applications built around your business needs.",
-  },
-  {
-    name: "Mobile App Development",
-    slug: "mobile-app-development",
-    tagline: "Apps that connect your business with its customers.",
-    description:
-      "User-friendly Android, iOS and cross-platform applications designed to connect businesses with their customers.",
-    category: "Mobile",
-    readiness: "production-ready",
-    isPublished: true,
-    visual: "people",
-    challenges: [
-      "Customers expecting a mobile experience the business doesn't yet offer",
-      "A single codebase needing to work well on both Android and iOS",
-      "Apps that are hard to maintain and slow to update after launch",
-    ],
-    overview: "We design and build Android, iOS and cross-platform apps, from the first release through ongoing updates.",
-    features: [],
-    useCases: [
-      {
-        title: "Native & cross-platform apps",
-        description: "Building for Android, iOS or both, depending on your audience and budget.",
-      },
-      { title: "App UX", description: "Designing mobile experiences people find easy to use on the first try." },
-      { title: "Releases & updates", description: "Maintaining and improving the app through app-store releases." },
-    ],
-    integrations: [],
-    screenshots: [],
-    deployment: [],
-    faq: sharedFaq,
-    seoTitle: "Mobile App Development — Quadgentics",
-    seoDescription:
-      "User-friendly Android, iOS and cross-platform applications designed to connect businesses with their customers.",
   },
   {
     name: "Custom Software & ERP Solutions",
@@ -252,93 +187,5 @@ export const services: Product[] = [
     faq: sharedFaq,
     seoTitle: "UI/UX & Graphic Design — Quadgentics",
     seoDescription: "Professional interfaces, brand identities and creative visuals that make your business stand out.",
-  },
-  {
-    name: "Digital Marketing",
-    slug: "digital-marketing",
-    tagline: "Reach the right audience, measurably.",
-    description: "SEO, social media marketing and digital strategies to improve your online visibility and reach.",
-    category: "Marketing",
-    readiness: "production-ready",
-    isPublished: true,
-    visual: "insights",
-    challenges: [
-      "A website or product that's hard for the right customers to find",
-      "Social media presence with no clear strategy behind it",
-      "Marketing activity with no measurable results",
-    ],
-    overview:
-      "We plan and run SEO, social media and digital marketing strategies aimed at measurable visibility and reach, not vanity metrics.",
-    features: [],
-    useCases: [
-      { title: "Search engine optimisation", description: "Improving how easily customers find your website in search." },
-      { title: "Social media marketing", description: "Running a consistent social presence aligned with your brand." },
-      { title: "Digital strategy", description: "Planning campaigns and channels around clear, measurable goals." },
-    ],
-    integrations: [],
-    screenshots: [],
-    deployment: [],
-    faq: sharedFaq,
-    seoTitle: "Digital Marketing — Quadgentics",
-    seoDescription: "SEO, social media marketing and digital strategies to improve your online visibility and reach.",
-  },
-  {
-    name: "Cloud Solutions",
-    slug: "cloud-solutions",
-    tagline: "Cloud infrastructure that scales with your product.",
-    description: "Reliable cloud infrastructure, deployment and management solutions for modern digital products.",
-    category: "Infrastructure",
-    readiness: "production-ready",
-    isPublished: true,
-    visual: "workflow",
-    challenges: [
-      "Infrastructure that works for a prototype but not for real traffic",
-      "Manual deployments with no consistent, repeatable process",
-      "Uncertainty about cloud costs and security configuration",
-    ],
-    overview:
-      "We set up and manage the cloud infrastructure behind modern digital products: hosting, deployment pipelines, scaling and security.",
-    features: [],
-    useCases: [
-      { title: "Hosting & deployment", description: "Setting up reliable hosting and a repeatable deployment process." },
-      { title: "Scaling", description: "Configuring infrastructure to handle growth in traffic and data." },
-      { title: "Security & reliability", description: "Applying security best practice and monitoring for uptime." },
-    ],
-    integrations: [],
-    screenshots: [],
-    deployment: [],
-    faq: sharedFaq,
-    seoTitle: "Cloud Solutions — Quadgentics",
-    seoDescription: "Reliable cloud infrastructure, deployment and management solutions for modern digital products.",
-  },
-  {
-    name: "Content Creation & AI Video",
-    slug: "content-creation",
-    tagline: "Creative content that tells your story.",
-    description: "Creative content, promotional visuals and AI-powered videos for digital platforms and marketing campaigns.",
-    category: "Content",
-    readiness: "production-ready",
-    isPublished: true,
-    visual: "vision",
-    challenges: [
-      "Marketing campaigns that need fresh visuals faster than a traditional production process allows",
-      "Promotional content that doesn't match the brand's visual identity",
-      "Video production that's too costly or slow for regular content needs",
-    ],
-    overview:
-      "We produce creative content and AI-powered video for digital platforms and marketing campaigns, aligned with your brand.",
-    features: [],
-    useCases: [
-      { title: "Promotional visuals", description: "Creative assets for campaigns, launches and social platforms." },
-      { title: "AI-powered video", description: "Using AI video tools to produce content faster for recurring campaigns." },
-      { title: "Content planning", description: "Planning content around your marketing calendar and brand guidelines." },
-    ],
-    integrations: [],
-    screenshots: [],
-    deployment: [],
-    faq: sharedFaq,
-    seoTitle: "Content Creation & AI Video — Quadgentics",
-    seoDescription:
-      "Creative content, promotional visuals and AI-powered videos for digital platforms and marketing campaigns.",
   },
 ];
